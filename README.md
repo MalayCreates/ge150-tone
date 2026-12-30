@@ -11,8 +11,8 @@ Song or band: Comfortably Numb solo
 Claude picks the amp, cab, pedals and settings from what is known about the original rig. The result is
 an approximation: expect to fine-tune it for your guitar and pickups.
 
-**Status:** works on a real GE150 Pro. Loudness is matched between tones by estimate, not by measurement,
-so some may still need a touch of AMP MST.
+**Status:** works on a real GE150 Pro. New tones get an estimated loudness; `match` evens them out by
+measuring. `match` itself has so far only been tested against a simulated pedal.
 
 ## Setup
 
@@ -34,9 +34,18 @@ Then unplug the pedal's USB cable and plug it back in.
 |---|---|
 | `./tone` | keep asking for songs |
 | `./tone Metallica` | one tone, then exit |
-| `./tone undo` | put back what the last tone replaced; repeat to go further back |
+| `./tone match` | make the preset you are on as loud as your reference tone |
+| `./tone match set` | make the preset you are on the reference |
+| `./tone undo` | put back what the last change replaced; repeat to go further back |
 
 Close Mooer's editor first: only one program can use the pedal at a time.
+
+### Matching loudness
+
+`match` listens to the pedal over USB while you strum, shifts the preset's EQ up or down, then asks you to
+strum again to check. The first preset you use it on becomes the reference. Push the rocker pedal toe-down
+and play the same chords equally hard each time. If the loudness does not follow, the preset is put back.
+No recording is kept. It needs `ffmpeg` and `pactl` (PipeWire or PulseAudio).
 
 ## Your presets
 

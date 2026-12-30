@@ -4,10 +4,13 @@ to the preset (A/B/C/D) you are on.
 
     ./tone                         interactive
     ./tone Comfortably Numb solo   one tone, then exit
-    ./tone undo                    put back what the last tone replaced
+    ./tone match                   strum, and the preset is set as loud as your reference tone
+    ./tone match set               make the preset you are on the reference
+    ./tone undo                    put back what the last change replaced
 """
 import json
 import os
+import re
 import select
 import subprocess
 import sys
@@ -208,6 +211,27 @@ def build(tone, old):
     return level(body + old[EXP_AT:])
 
 
+SLOTS = [s["name"] for s in CATALOG]
+AT = {name: i * 12 for i, name in enumerate(SLOTS)}  # each module: on, model, 10 values
+
+
+def unpack(body):
+    return [int.from_bytes(body[i:i + 2], "little") for i in range(MODULES_AT, EXP_AT, 2)]
+
+
+def pack(body, words):
+    return body[:MODULES_AT] + b"".join(w.to_bytes(2, "little") for w in words) + body[EXP_AT:]
+
+
+def find_model(words, slot):
+    return next((m for m in CATALOG[SLOTS.index(slot)]["models"] if m["index"] == words[AT[slot] + 1]), None)
+
+
+def eq_bands(words):
+    model = find_model(words, "EQ")
+    return [AT["EQ"] + 2 + p["pos"] for p in model["params"]] if model else []
+
+
 def level(body):
     """Bring a preset up to a common loudness.
 
@@ -215,36 +239,40 @@ def level(body):
     raising all its bands makes a clean tone louder without adding distortion. The amounts are
     estimates based on the pedal's own presets, not measurements.
     """
-    slots = [s["name"] for s in CATALOG]
-    words = [int.from_bytes(body[i:i + 2], "little") for i in range(MODULES_AT, EXP_AT, 2)]
-    at = {name: i * 12 for i, name in enumerate(slots)}  # each module: on, model, 10 values
-
-    def model(name):
-        return next((m for m in CATALOG[slots.index(name)]["models"] if m["index"] == words[at[name] + 1]), None)
-
-    drive, amp, eq = at["DS/OD"], at["AMP"], at["EQ"]
-    if model("AMP") is None or model("EQ") is None:
-        return body  # a user amp or custom EQ, set on the pedal
+    words = unpack(body)
+    drive, amp = AT["DS/OD"], AT["AMP"]
+    amp_model = find_model(words, "AMP")
+    if amp_model is None:
+        return body  # a user amp, set on the pedal
     amp_gain = words[amp + 2]
-    hot = (words[drive] and words[drive + 4] >= 40) or (model("AMP")["name"].endswith((" DS", " OD")) and amp_gain >= 35)
+    hot = (words[drive] and words[drive + 4] >= 40) or (amp_model["name"].endswith((" DS", " OD")) and amp_gain >= 35)
     words[amp + 7] = 90 if hot else 100  # MST
     if words[drive]:
         words[drive + 2] = max(words[drive + 2], 85)  # VOLUME
     boost = 0 if hot else min(max(round((85 - amp_gain) / 10), 0), 6)  # dB
 
-    if not words[eq]:
-        if not boost:
-            boost = None
-        else:
-            flat = next(m for m in CATALOG[slots.index("EQ")]["models"] if m["name"] == "MOOER G-6")
-            words[eq:eq + 12] = [1, flat["index"]] + [16] * len(flat["params"]) + [0] * (10 - len(flat["params"]))
-    if boost is not None:
+    if words[AT["EQ"]]:
         # Keep the EQ's shape, but centre it on the boost.
-        bands = [eq + 2 + p["pos"] for p in model("EQ")["params"]]
-        shift = boost + 16 - round(sum(words[b] for b in bands) / len(bands))
-        for b in bands:
-            words[b] = min(max(words[b] + shift, 0), 32)
-    return body[:MODULES_AT] + b"".join(w.to_bytes(2, "little") for w in words) + body[EXP_AT:]
+        bands = [words[b] for b in eq_bands(words)]
+        boost += 16 - round(sum(bands) / len(bands)) if bands else 0
+    return shift_eq(pack(body, words), boost)[0]
+
+
+def shift_eq(body, db):
+    """Raise or lower all EQ bands together. Returns the preset and the dB that fitted in the range."""
+    words, eq = unpack(body), AT["EQ"]
+    if not words[eq]:
+        if not db:
+            return body, 0
+        flat = next(m for m in CATALOG[SLOTS.index("EQ")]["models"] if m["name"] == "MOOER G-6")
+        words[eq:eq + 12] = [1, flat["index"]] + [16] * len(flat["params"]) + [0] * (10 - len(flat["params"]))
+    bands = eq_bands(words)
+    if not bands:
+        return body, 0  # a custom EQ, set on the pedal
+    db = min(max(db, -min(words[b] for b in bands)), 32 - max(words[b] for b in bands))
+    for b in bands:
+        words[b] += db
+    return pack(body, words), db
 
 
 # --- Song -> tone -----------------------------------------------------------
@@ -318,6 +346,39 @@ def design(request):
     return out["structured_output"]
 
 
+# --- Measuring loudness -----------------------------------------------------
+
+STRUM_SECONDS = 8
+
+
+def listen():
+    """Loudness (LUFS) of what is played on the pedal, recorded over USB. Nothing is kept."""
+    try:
+        sources = subprocess.run(["pactl", "list", "short", "sources"], capture_output=True, text=True).stdout
+        source = next((line.split()[1] for line in sources.splitlines()
+                       if "alsa_input" in line and "GE150Pro" in line), None)
+        if source is None:
+            raise ToneError("The pedal's USB audio input was not found.")
+        input("  Press Enter, then strum the same chords, equally hard, until it says stop. ")
+        print(f"  Listening for {STRUM_SECONDS} seconds...", flush=True)
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-f", "pulse", "-i", source, "-t",
+                            str(STRUM_SECONDS), "-af", "ebur128", "-f", "null", "-"],
+                           capture_output=True, text=True, timeout=STRUM_SECONDS + 15)
+    except FileNotFoundError as e:
+        raise ToneError(f"match needs {e.filename}, which is not installed.")
+    except subprocess.TimeoutExpired:
+        raise ToneError("Recording from the pedal got stuck. Try again.")
+    print("  Stop.")
+    found = re.findall(r"^\s+I:\s+(-?[\d.]+) LUFS", r.stderr, re.M)
+    if not found:
+        raise ToneError(f"Could not record from the pedal: {r.stderr.strip()[-200:]}")
+    loudness = float(found[-1])
+    if loudness < -50:
+        raise ToneError("Heard almost nothing. Check the guitar's volume, push the rocker pedal toe-down, "
+                        "and try again.")
+    return loudness
+
+
 # --- Commands ---------------------------------------------------------------
 
 def write_file(path, text):
@@ -339,6 +400,13 @@ def backup(presets):
         print(f"  Backed up all {PRESETS} presets to {path}")
 
 
+def record(request, before, after):
+    """Written before the pedal is changed, so undo works even if that is interrupted."""
+    write_file(DATA / "history.json", json.dumps(history() + [
+        {"time": datetime.now().isoformat(timespec="seconds"), "request": request,
+         "before": before.hex(), "after": after.hex()}], indent=1))
+
+
 def play(request, pedal=Pedal, designer=design):
     with pedal() as p:
         presets = p.read_all()
@@ -351,15 +419,57 @@ def play(request, pedal=Pedal, designer=design):
     with pedal() as p:
         old = p.read_all()[index]  # it may have been edited on the pedal meanwhile
         body = body[:EXP_AT] + old[EXP_AT:]
-        # Recorded before writing, so undo works even if the write is interrupted.
-        write_file(DATA / "history.json", json.dumps(history() + [
-            {"time": datetime.now().isoformat(timespec="seconds"), "request": request,
-             "before": old.hex(), "after": body.hex()}], indent=1))
+        record(request, old, body)
         p.store(body)
     print(f"\n  {tone['matched']}" + ("  (best guess)" if tone["confidence"] == "guess" else ""))
     print(f"  {tone['summary']}")
     print("  " + " > ".join(m["model"] for s in CATALOG if (m := tone["modules"][s["name"]])["on"]))
     print(f"  Saved to {label(index)} as \"{preset_name(body)}\". Type undo to put the old one back.\n")
+
+
+def match(new_reference=False, pedal=Pedal, listen=listen):
+    """Make the current preset as loud as the reference, checking the result by listening again."""
+    with pedal() as p:
+        presets = p.read_all()
+        index = p.current()
+    backup(presets)
+    old = body = presets[index]
+    path = DATA / "reference.json"
+    if new_reference or not path.exists():
+        print(f"  {label(index)} \"{preset_name(old)}\" will be the loudness the others are matched to.")
+        write_file(path, json.dumps({"preset": f"{label(index)} {preset_name(old)}", "lufs": listen()}))
+        print("  Done. Now step on another preset and type match.\n")
+        return
+    reference = json.loads(path.read_text())
+    print(f"  Matching {label(index)} \"{preset_name(old)}\" to {reference['preset']}. Rocker pedal toe-down.")
+    heard = listen()
+    for attempt in range(3):
+        off = reference["lufs"] - heard
+        if abs(off) <= 1.5:
+            print(f"  {label(index)} matches (within {abs(off):.1f} dB).\n")
+            return
+        body, moved = shift_eq(body, round(off))
+        if not moved:
+            break
+        print(f"  It is {abs(off):.0f} dB too {'quiet' if off > 0 else 'loud'}. Changing it by {moved:+d} dB.")
+        if attempt == 0:
+            record("match", old, body)
+        with pedal() as p:
+            p.store(body)
+        print("  Once more, to check.")
+        before, heard = heard, listen()
+        if abs(moved) >= 4 and (heard - before) / moved < 0.25:
+            with pedal() as p:
+                p.store(old)
+            write_file(DATA / "history.json", json.dumps(history()[:-1], indent=1))
+            raise ToneError("The loudness did not follow the change, so the preset was put back. "
+                            "Try again, strumming the same way each time.")
+    off = reference["lufs"] - heard
+    if abs(off) <= 1.5:
+        print(f"  {label(index)} matches (within {abs(off):.1f} dB).\n")
+    else:
+        print(f"  {label(index)} is still {abs(off):.0f} dB too {'quiet' if off > 0 else 'loud'}. Run match again, "
+              "or use match set on a preset with a more average loudness.\n")
 
 
 def undo(pedal=Pedal):
@@ -375,7 +485,13 @@ def undo(pedal=Pedal):
 
 def run(text):
     try:
-        undo() if text.lower() == "undo" else play(text)
+        command = " ".join(text.lower().split())
+        if command == "undo":
+            undo()
+        elif command in ("match", "match set"):
+            match(new_reference=command == "match set")
+        else:
+            play(text)
         return 0
     except (ToneError, OSError) as e:
         print(f"  {e}\n", file=sys.stderr)
@@ -389,7 +505,7 @@ def main():
         return 0
     if args:
         return run(args)
-    print("Type a song or band. The tone is saved to the preset you are on. (undo, quit)\n")
+    print("Type a song or band. The tone is saved to the preset you are on. (match, undo, quit)\n")
     while True:
         text = input("Song or band: ").strip()
         if text.lower() in ("quit", "exit", "q"):

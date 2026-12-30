@@ -137,6 +137,45 @@ class Tests(unittest.TestCase):
         hot = tone.build(t, old)
         self.assertEqual((hot[17 + 48 + 14], hot[17 + 5 * 24]), (90, 0))
 
+    def strummer(self, start, db_per_step=1.0):
+        """Loudness that follows the average EQ setting of the preset in use."""
+        def average():
+            w = tone.unpack(self.pedal.presets[self.pedal.index])
+            bands = tone.eq_bands(w)
+            return sum(w[b] - 16 for b in bands) / len(bands) if w[tone.AT["EQ"]] else 0
+        first = average()
+        return lambda: start + (average() - first) * db_per_step
+
+    def test_match(self):
+        self.play()
+        tone.match(pedal=self.pedal.open, listen=lambda: -20.0)  # first use sets the reference
+        self.pedal.index = 7
+        before = self.pedal.presets[7]
+        # The real pedal need not give exactly 1 dB per step.
+        for start, per_step in ((-27.0, 1.0), (-12.0, 1.0), (-28.0, 0.6), (-26.0, 1.5)):
+            listen = self.strummer(start, per_step)
+            tone.match(pedal=self.pedal.open, listen=listen)
+            self.assertLessEqual(abs(listen() + 20), 1.5)
+            tone.undo(self.pedal.open)
+            self.assertEqual(self.pedal.presets[7], before)
+
+    def test_match_puts_the_preset_back_when_loudness_does_not_follow(self):
+        tone.match(pedal=self.pedal.open, listen=lambda: -20.0)
+        before = dict(self.pedal.presets)
+        with self.assertRaises(tone.ToneError):
+            tone.match(pedal=self.pedal.open, listen=lambda: -30.0)
+        self.assertEqual(self.pedal.presets, before)
+        self.assertEqual(tone.history(), [])
+
+    def test_match_keeps_the_eq_shape_at_its_limit(self):
+        t = example()
+        t["modules"]["EQ"] = {"on": True, "model": "MOOER G", "params": {"100Hz": 10, "250Hz": -4}}
+        body = tone.build(t, self.pedal.presets[1])
+        shifted, moved = tone.shift_eq(body, 30)
+        a, b = tone.unpack(body), tone.unpack(shifted)
+        self.assertEqual({b[i] - a[i] for i in tone.eq_bands(a)}, {moved})
+        self.assertEqual(max(b[i] for i in tone.eq_bands(b)), 32)
+
     def test_every_model_encodes(self):
         for slot in tone.CATALOG:
             for m in slot["models"]:
