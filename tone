@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+"""Type a song or band; the Mooer GE150 Pro switches to a matching tone and saves it
+to the preset (A/B/C/D) you are on.
+
+    ./tone                         interactive
+    ./tone Comfortably Numb solo   one tone, then exit
+    ./tone undo                    put back what the last tone replaced
+"""
+import json
+import os
+import select
+import subprocess
+import sys
+import tempfile
+import time
+import unicodedata
+from datetime import datetime
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CATALOG = json.loads((HERE / "catalog.json").read_text())
+DATA = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "ge150-tone"
+
+PRESETS = 200
+BODY = 245  # index, name[16], 9 modules * 24, 6 expression pedal settings * 2
+MODULES_AT = 17
+EXP_AT = MODULES_AT + 9 * 24
+
+# The only commands this program can send. Others exist that erase the pedal.
+START, READ_ALL, READ_CURRENT, SELECT, STORE = 0x31, 0xA0, 0xB0, 0x96, 0xC3
+PRESET, CURRENT, STORED = 0x20, 0x30, 0x43
+
+
+class ToneError(Exception):
+    pass
+
+
+# --- USB protocol -----------------------------------------------------------
+
+def crc16(data):
+    c = 0
+    for b in data:
+        c ^= b << 8
+        for _ in range(8):
+            c = ((c << 1) ^ 0x1021 if c & 0x8000 else c << 1) & 0xFFFF
+    return c ^ 0xFFFF
+
+
+def frame(cmd, payload):
+    inner = (len(payload) + 1).to_bytes(2, "little") + bytes([cmd]) + payload
+    return b"\xaa\x55" + inner + crc16(inner).to_bytes(2, "big")
+
+
+def reports(stream):
+    """64-byte HID reports, each behind the zero report id that hidraw expects."""
+    for i in range(0, len(stream), 63):
+        part = stream[i:i + 63]
+        yield b"\0" + bytes([len(part)]) + part.ljust(63, b"\0")
+
+
+def label(index):
+    return f"{(index - 1) // 4 + 1}{'ABCD'[(index - 1) % 4]}"
+
+
+def preset_name(body):
+    return body[1:17].split(b"\0")[0].decode("latin-1")
+
+
+def find_pedal():
+    for dev in sorted(Path("/sys/class/hidraw").glob("hidraw*")):
+        if "0483:00005703" in (dev / "device/uevent").read_text():
+            return f"/dev/{dev.name}"
+    raise ToneError("GE150 Pro not found. Is it switched on and plugged in by USB?")
+
+
+class Pedal:
+    def __init__(self, fd=None):
+        if fd is None:
+            path = find_pedal()
+            try:
+                fd = os.open(path, os.O_RDWR | os.O_NONBLOCK)
+            except PermissionError:
+                raise ToneError(f"No permission to open {path}. Unplug the pedal's USB cable and plug it "
+                                "back in. If that does not help, install the udev rule (see README).")
+        self.fd = fd
+        self.buf = b""
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        os.close(self.fd)
+
+    def send(self, cmd, payload=b"\x01"):
+        if cmd not in (START, READ_ALL, READ_CURRENT, SELECT, STORE):
+            raise ValueError(f"command {cmd:#x} is not allowed")
+        for r in reports(frame(cmd, payload)):
+            os.write(self.fd, r)
+
+    def messages(self, timeout):
+        """Yield (cmd, payload) as they arrive; raise when `timeout` seconds have passed."""
+        end = time.monotonic() + timeout
+        while True:
+            while (msg := self._next()) is not None:
+                yield msg
+            left = end - time.monotonic()
+            if left <= 0 or not select.select([self.fd], [], [], left)[0]:
+                raise ToneError("The pedal stopped answering. Close any other GE150 editor and try again.")
+            r = os.read(self.fd, 64)
+            if not r:
+                raise ToneError("The pedal was disconnected.")
+            self.buf += r[1:1 + min(r[0], 63)]
+
+    def _next(self):
+        while True:
+            start = self.buf.find(b"\xaa\x55")
+            if start < 0:
+                self.buf = self.buf[-1:]
+                return None
+            self.buf = self.buf[start:]
+            if len(self.buf) < 4:
+                return None
+            n = int.from_bytes(self.buf[2:4], "little")
+            if len(self.buf) < n + 6:
+                return None
+            msg = self.buf[:n + 6]
+            if n and crc16(msg[2:-2]) == int.from_bytes(msg[-2:], "big"):
+                self.buf = self.buf[n + 6:]
+                return msg[4], msg[5:-2]
+            self.buf = self.buf[2:]  # damaged message: look for the next header
+
+    def read_all(self):
+        self.send(START)
+        self.send(READ_ALL)
+        found = {}
+        for cmd, p in self.messages(20):
+            if cmd == PRESET:
+                if len(p) != BODY or not 1 <= p[0] <= PRESETS:
+                    raise ToneError("Unexpected preset format. Only the GE150 Pro is supported.")
+                found[p[0]] = p
+                if len(found) == PRESETS:
+                    return found
+
+    def current(self):
+        self.send(READ_CURRENT)
+        for cmd, p in self.messages(3):
+            if cmd == CURRENT and p and 1 <= p[0] <= PRESETS:
+                return p[0]
+
+    def store(self, body):
+        """Save a preset, which also makes it sound, and return what the pedal then holds."""
+        index = body[0]
+        if len(body) != BODY or not 1 <= index <= PRESETS:
+            raise ValueError("bad preset")
+        if self.current() != index:
+            self.send(SELECT, bytes([index]))
+            time.sleep(0.3)  # the pedal loads a selected preset 100-150 ms later
+        self.send(STORE, body)
+        for cmd, p in self.messages(4):
+            if cmd == STORED and p[:1] == body[:1]:
+                break
+        # The acknowledgement alone is not proof that it was saved.
+        time.sleep(0.3)
+        saved = self.read_all()[index]
+        if saved[:EXP_AT] != body[:EXP_AT]:
+            raise ToneError(f"The pedal did not save {label(index)} correctly. Try again, or use: undo")
+        return saved
+
+
+# --- Tone -> preset ---------------------------------------------------------
+
+def default(param):
+    if "options" in param:
+        return param["options"][0]
+    return {"TIME": 400, "TIME A": 400, "TIME B": 400, "P.DELAY": 20}.get(
+        param["name"], 0 if param["min"] < 0 else 50)
+
+
+def raw_value(param, value):
+    if param["name"].startswith("SUB"):
+        return 0  # OFF: any other setting ignores the delay time
+    if "options" in param:
+        names = [o.lower() for o in param["options"]]
+        return names.index(str(value).lower()) if str(value).lower() in names else 0
+    try:
+        value = float(value)
+        value = min(max(value, param["min"]), param["max"])
+        return round((value - min(param["min"], 0)) / param["step"])
+    except (TypeError, ValueError, OverflowError):
+        return raw_value(param, default(param))
+
+
+def build(tone, old):
+    """Preset body for `tone`, keeping the slot number and expression pedal setup of `old`."""
+    name = unicodedata.normalize("NFKD", tone["preset_name"])
+    name = "".join(c for c in name if " " <= c <= "~").strip()[:16].strip() or "New tone"
+    body = old[:1] + name.encode("ascii").ljust(16, b"\0")
+    for slot in CATALOG:
+        chosen = tone["modules"][slot["name"]]
+        model = next((m for m in slot["models"] if m["name"] == chosen["model"]), None)
+        if model is None:
+            raise ToneError(f"Unknown {slot['name']} model: {chosen['model']}")
+        values = [0] * 10
+        for p in model["params"]:
+            values[p["pos"]] = raw_value(p, chosen["params"].get(p["name"], default(p)))
+        for v in (int(chosen["on"]), model["index"], *values):
+            body += v.to_bytes(2, "little")
+    return body + old[EXP_AT:]
+
+
+# --- Song -> tone -----------------------------------------------------------
+
+SYSTEM = """You are an expert guitar tech programming a Mooer GE150 Pro multi-effects pedal.
+The user names a song, a band or a guitarist, possibly with a detail such as "solo" or "clean".
+Design the single preset that best recreates that recorded guitar tone.
+
+- Work from the gear and settings actually used. If you do not know the song well, search the web
+  first; otherwise answer directly. Never invent facts: if it is a guess, say so in `confidence`.
+- A band alone means its signature tone. A song alone means its most recognisable guitar part.
+- Signal order: FX/COMP, DS/OD, AMP, CAB, NS GATE, EQ, MOD, DELAY, REVERB. AMP and CAB are always on.
+- Turn on only what the tone needs. Give every module a model, and every module that is on all its
+  parameters, using the exact names listed.
+- Loudness must be consistent between presets: AMP MST 75-85. On clean amps GAIN mostly sets volume,
+  use 55-75. DS/OD VOLUME 85-95 when used as a boost, lower when its GAIN is high.
+- Modelled gain is hotter than the real knobs: high-gain amps rarely need GAIN above 60. Use the
+  gate on high-gain tones. Keep REVERB and DELAY LEVEL around 15-35 unless the part is drenched.
+- Match DELAY TIME to the song's tempo where the delay is rhythmic.
+- A wah stays at a fixed position, so use one only for a cocked-wah or auto-wah sound.
+- preset_name: at most 16 plain ASCII characters, recognisable on the pedal's screen.
+- summary: one sentence on the original rig and how this preset approximates it.
+
+Models and parameters (range or choices):
+"""
+
+
+def catalog_text():
+    lines = []
+    for slot in CATALOG:
+        lines.append(f"\n[{slot['name']}]")
+        for m in slot["models"]:
+            ps = ", ".join(f"{p['name']} " + ("|".join(p["options"]) if "options" in p else
+                                              f"{p['min']}..{p['max']}") for p in m["params"])
+            lines.append(f"{m['name']}" + (f" ({m['based_on']})" if "based_on" in m else "") + f": {ps}")
+    return "\n".join(lines)
+
+
+def schema():
+    def obj(props):
+        return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
+    modules = {s["name"]: obj({
+        "on": {"type": "boolean"},
+        "model": {"type": "string", "enum": [m["name"] for m in s["models"]]},
+        "params": {"type": "object", "additionalProperties": {"type": ["number", "string"]}},
+    }) for s in CATALOG}
+    return obj({"preset_name": {"type": "string"}, "matched": {"type": "string",
+                "description": "Artist - Song (part) this tone is for"}, "summary": {"type": "string"},
+                "confidence": {"type": "string", "enum": ["high", "medium", "guess"]}, "modules": obj(modules)})
+
+
+def design(request):
+    cmd = ["claude", "-p", "--safe-mode", "--no-session-persistence", "--tools", "WebSearch",
+           "--allowedTools", "WebSearch", "--output-format", "json",
+           "--system-prompt", SYSTEM + catalog_text(), "--json-schema", json.dumps(schema())]
+    try:
+        with tempfile.TemporaryDirectory() as cwd:
+            r = subprocess.run(cmd, input=request, capture_output=True, text=True, timeout=240, cwd=cwd)
+    except FileNotFoundError:
+        raise ToneError("Claude Code is not installed: https://claude.com/claude-code")
+    except subprocess.TimeoutExpired:
+        raise ToneError("Looking up the tone took too long. Try again.")
+    try:
+        out = json.loads(r.stdout)
+    except ValueError:
+        raise ToneError(f"Claude Code failed: {(r.stderr or r.stdout).strip()[:300]}")
+    if out.get("is_error") or not out.get("structured_output"):
+        raise ToneError(f"No tone came back: {str(out.get('result'))[:300]}")
+    return out["structured_output"]
+
+
+# --- Commands ---------------------------------------------------------------
+
+def write_file(path, text):
+    DATA.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(text)
+    tmp.replace(path)
+
+
+def history():
+    path = DATA / "history.json"
+    return json.loads(path.read_text()) if path.exists() else []
+
+
+def backup(presets):
+    path = DATA / "original-presets.json"
+    if not path.exists():
+        write_file(path, json.dumps({label(i): presets[i].hex() for i in sorted(presets)}, indent=1))
+        print(f"  Backed up all {PRESETS} presets to {path}")
+
+
+def play(request, pedal=Pedal, designer=design):
+    with pedal() as p:
+        presets = p.read_all()
+        index = p.current()
+    backup(presets)
+    old = presets[index]
+    print(f"  Finding a tone for {label(index)} (now: {preset_name(old)})...")
+    tone = designer(request)
+    body = build(tone, old)
+    with pedal() as p:
+        old = p.read_all()[index]  # it may have been edited on the pedal meanwhile
+        body = body[:EXP_AT] + old[EXP_AT:]
+        # Recorded before writing, so undo works even if the write is interrupted.
+        write_file(DATA / "history.json", json.dumps(history() + [
+            {"time": datetime.now().isoformat(timespec="seconds"), "request": request,
+             "before": old.hex(), "after": body.hex()}], indent=1))
+        p.store(body)
+    print(f"\n  {tone['matched']}" + ("  (best guess)" if tone["confidence"] == "guess" else ""))
+    print(f"  {tone['summary']}")
+    print("  " + " > ".join(m["model"] for s in CATALOG if (m := tone["modules"][s["name"]])["on"]))
+    print(f"  Saved to {label(index)} as \"{preset_name(body)}\". Type undo to put the old one back.\n")
+
+
+def undo(pedal=Pedal):
+    past = history()
+    if not past:
+        raise ToneError("Nothing to undo.")
+    before = bytes.fromhex(past[-1]["before"])
+    with pedal() as p:
+        p.store(before)
+    write_file(DATA / "history.json", json.dumps(past[:-1], indent=1))
+    print(f"  {label(before[0])} is \"{preset_name(before)}\" again.\n")
+
+
+def run(text):
+    try:
+        undo() if text.lower() == "undo" else play(text)
+        return 0
+    except (ToneError, OSError) as e:
+        print(f"  {e}\n", file=sys.stderr)
+        return 1
+
+
+def main():
+    args = " ".join(sys.argv[1:]).strip()
+    if args in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    if args:
+        return run(args)
+    print("Type a song or band. The tone is saved to the preset you are on. (undo, quit)\n")
+    while True:
+        text = input("Song or band: ").strip()
+        if text.lower() in ("quit", "exit", "q"):
+            return 0
+        if text:
+            run(text)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (KeyboardInterrupt, EOFError):
+        print()

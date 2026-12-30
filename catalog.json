@@ -1,0 +1,6720 @@
+[
+ {
+  "name": "FX/COMP",
+  "models": [
+   {
+    "index": 0,
+    "name": "CRY WAH",
+    "params": [
+     {
+      "name": "Q",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "POSITION",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PEAK",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Dunlop GCB95 wah (fixed position unless on expression pedal)"
+   },
+   {
+    "index": 1,
+    "name": "535 WAH",
+    "params": [
+     {
+      "name": "Q",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "POSITION",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PEAK",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Dunlop 535Q wah (fixed position unless on expression pedal)"
+   },
+   {
+    "index": 2,
+    "name": "AUTO WAH",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "RANGE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PEAK",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "automatic sweeping wah"
+   },
+   {
+    "index": 3,
+    "name": "TALK WAH AH",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "RANGE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PEAK",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "name": "TALK WAH OH",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "RANGE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PEAK",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "name": "TOUCH WAH",
+    "params": [
+     {
+      "name": "ATTACK",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "SENS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PEAK",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "envelope filter / touch wah"
+   },
+   {
+    "index": 6,
+    "name": "YELLOW COMP",
+    "params": [
+     {
+      "name": "ATTACK",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "THRES",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "RATIO",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "4-knob compressor"
+   },
+   {
+    "index": 7,
+    "name": "BLUE COMP",
+    "params": [
+     {
+      "name": "ATTACK",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "THRES",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "RATIO",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "4-knob compressor"
+   },
+   {
+    "index": 8,
+    "name": "S-COMP",
+    "params": [
+     {
+      "name": "SENS",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "name": "RED COMP",
+    "params": [
+     {
+      "name": "SENS",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 10,
+    "name": "LIMIT",
+    "params": [
+     {
+      "name": "THRES",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 11,
+    "name": "INTEL REDUCER",
+    "params": [
+     {
+      "name": "THRES",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DEPTH",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DS/OD",
+  "models": [
+   {
+    "index": 0,
+    "name": "TUBE DR",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "B.K. Butler Tube Driver"
+   },
+   {
+    "index": 1,
+    "name": "808",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Ibanez TS808"
+   },
+   {
+    "index": 2,
+    "name": "PURE BOOST",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "clean boost"
+   },
+   {
+    "index": 3,
+    "name": "FLEX BOOST",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "clean boost"
+   },
+   {
+    "index": 4,
+    "name": "DDRIVE",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Barber Direct Drive"
+   },
+   {
+    "index": 5,
+    "name": "BLACK RAT",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "ProCo Rat"
+   },
+   {
+    "index": 6,
+    "name": "GREY FAZE",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "fuzz (Mooer Grey Faze)"
+   },
+   {
+    "index": 7,
+    "name": "MUFFY",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "EHX Big Muff"
+   },
+   {
+    "index": 8,
+    "name": "MTL ZONE",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Boss Metal Zone"
+   },
+   {
+    "index": 9,
+    "name": "MTL MASTER",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Digitech Metal Master"
+   },
+   {
+    "index": 10,
+    "name": "OBSESSIVE DIST",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Fulltone OCD"
+   },
+   {
+    "index": 11,
+    "name": "JIMMY OD",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Paul Cochrane Timmy"
+   },
+   {
+    "index": 12,
+    "name": "FULL DRV",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Fulltone Fulldrive 2"
+   },
+   {
+    "index": 13,
+    "name": "SHRED",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Marshall Shredmaster"
+   },
+   {
+    "index": 14,
+    "name": "BEEBEE PRE",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Xotic BB Preamp"
+   },
+   {
+    "index": 15,
+    "name": "BEEBEE +",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Xotic BB Plus"
+   },
+   {
+    "index": 16,
+    "name": "RIET",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Suhr Riot"
+   },
+   {
+    "index": 17,
+    "name": "TIGHT DS",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Amptweaker Tight Rock"
+   },
+   {
+    "index": 18,
+    "name": "FULL DS",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Fulltone GT-500"
+   },
+   {
+    "index": 19,
+    "name": "GOLD CLON",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Klon Centaur"
+   },
+   {
+    "index": 20,
+    "name": "VX YUBE OD",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 21,
+    "name": "TIGHT METAL",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 22,
+    "name": "THE JUICER",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 23,
+    "name": "RUMBLE DRIVE",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 24,
+    "name": "SOLO",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 25,
+    "name": "BLUES MOOD",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 26,
+    "name": "BLUES CRAB",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 27,
+    "name": "HUSTLE DRIVE",
+    "params": [
+     {
+      "name": "VOLUME",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "GAIN",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "AMP",
+  "models": [
+   {
+    "index": 0,
+    "name": "65 US DX",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Fender 65 Deluxe Reverb"
+   },
+   {
+    "index": 1,
+    "name": "65 US TW",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Fender 65 Twin Reverb"
+   },
+   {
+    "index": 2,
+    "name": "59 US BASS",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Fender 59 Bassman"
+   },
+   {
+    "index": 3,
+    "name": "US SONIC",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Fender Super Sonic"
+   },
+   {
+    "index": 4,
+    "name": "US BLUES CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Fender Blues Deluxe clean"
+   },
+   {
+    "index": 5,
+    "name": "US BLUES OD",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Fender Blues Deluxe overdrive"
+   },
+   {
+    "index": 6,
+    "name": "J800",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Marshall JCM800"
+   },
+   {
+    "index": 7,
+    "name": "J900",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Marshall JCM900"
+   },
+   {
+    "index": 8,
+    "name": "PLX100",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Marshall Plexi 100"
+   },
+   {
+    "index": 9,
+    "name": "E650 CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "ENGL E650 clean"
+   },
+   {
+    "index": 10,
+    "name": "E650 DS",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "ENGL E650 distortion"
+   },
+   {
+    "index": 11,
+    "name": "POWER BELL CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "ENGL Powerball clean"
+   },
+   {
+    "index": 12,
+    "name": "POWER BELL DS",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "ENGL Powerball distortion"
+   },
+   {
+    "index": 13,
+    "name": "BLACKNIGHT CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "ENGL Blackmore clean"
+   },
+   {
+    "index": 14,
+    "name": "BLACKNIGHT DS",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "ENGL Blackmore distortion"
+   },
+   {
+    "index": 15,
+    "name": "MARKIII CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Mesa Boogie Mark III clean"
+   },
+   {
+    "index": 16,
+    "name": "MARKIII DS",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Mesa Boogie Mark III distortion"
+   },
+   {
+    "index": 17,
+    "name": "MARKV CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Mesa Boogie Mark V clean"
+   },
+   {
+    "index": 18,
+    "name": "MARKV DS",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Mesa Boogie Mark V distortion"
+   },
+   {
+    "index": 19,
+    "name": "TRI REC CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Mesa Triple Rectifier clean"
+   },
+   {
+    "index": 20,
+    "name": "TRI REC DS",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Mesa Triple Rectifier distortion"
+   },
+   {
+    "index": 21,
+    "name": "ROCK VRB CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Orange Rockerverb clean"
+   },
+   {
+    "index": 22,
+    "name": "ROCK VRB DS",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Orange Rockerverb distortion"
+   },
+   {
+    "index": 23,
+    "name": "CITRUS 30",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Orange AD30"
+   },
+   {
+    "index": 24,
+    "name": "CITRUS 50",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Orange OR50"
+   },
+   {
+    "index": 25,
+    "name": "SLOW 100 CR",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Soldano SLO-100 crunch"
+   },
+   {
+    "index": 26,
+    "name": "SLOW 100 DS",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Soldano SLO-100 distortion"
+   },
+   {
+    "index": 27,
+    "name": "DR.ZEE 18 JR",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Dr. Z Maz 18 Jr"
+   },
+   {
+    "index": 28,
+    "name": "DR.ZEE RECK",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Dr. Z Z-Wreck"
+   },
+   {
+    "index": 29,
+    "name": "JET 100H CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Jet City JCA100H clean"
+   },
+   {
+    "index": 30,
+    "name": "JET 100H OD",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Jet City JCA100H overdrive"
+   },
+   {
+    "index": 31,
+    "name": "JAZZ 120",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Roland JC-120"
+   },
+   {
+    "index": 32,
+    "name": "UK30 CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Vox AC30 clean"
+   },
+   {
+    "index": 33,
+    "name": "UK30 OD",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Vox AC30 overdrive"
+   },
+   {
+    "index": 34,
+    "name": "HWT 103",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Hiwatt DR-103"
+   },
+   {
+    "index": 35,
+    "name": "PV 5050 CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Peavey 5150 clean"
+   },
+   {
+    "index": 36,
+    "name": "PV 5050 DS",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Peavey 5150 distortion"
+   },
+   {
+    "index": 37,
+    "name": "REGAL TONE CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Tone King Falcon rhythm"
+   },
+   {
+    "index": 38,
+    "name": "REGAL TONE OD1",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Tone King Falcon tweed"
+   },
+   {
+    "index": 39,
+    "name": "REGAL TONE OD2",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Tone King Falcon lead"
+   },
+   {
+    "index": 40,
+    "name": "CAROL CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Two Rock Coral clean"
+   },
+   {
+    "index": 41,
+    "name": "CAROL OD",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Two Rock Coral overdrive"
+   },
+   {
+    "index": 42,
+    "name": "CARDEFF",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Two Rock Cardiff"
+   },
+   {
+    "index": 43,
+    "name": "EV 5050 CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "EVH 5150 clean"
+   },
+   {
+    "index": 44,
+    "name": "EV 5050 DS",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "EVH 5150 distortion"
+   },
+   {
+    "index": 45,
+    "name": "HT CLUB CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Blackstar HT Stage 100 clean"
+   },
+   {
+    "index": 46,
+    "name": "HT CLUB DS",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Blackstar HT Stage 100 distortion"
+   },
+   {
+    "index": 47,
+    "name": "HUGEN CL",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Diezel Hagen clean"
+   },
+   {
+    "index": 48,
+    "name": "HUGEN OD",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Diezel Hagen overdrive"
+   },
+   {
+    "index": 49,
+    "name": "HUGEN DS",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Diezel Hagen distortion"
+   },
+   {
+    "index": 50,
+    "name": "KOCHE OD",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Koch Powertone overdrive"
+   },
+   {
+    "index": 51,
+    "name": "KOCHE DS",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Koch Powertone distortion"
+   },
+   {
+    "index": 52,
+    "name": "ACOUSTIC 1",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "acoustic simulation 1"
+   },
+   {
+    "index": 53,
+    "name": "ACOUSTIC 2",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "acoustic simulation 2"
+   },
+   {
+    "index": 54,
+    "name": "ACOUSTIC 3",
+    "params": [
+     {
+      "name": "GAIN",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BASS",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MID",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TREBLE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "PRES",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MST",
+      "pos": 5,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "acoustic simulation 3"
+   }
+  ]
+ },
+ {
+  "name": "CAB",
+  "models": [
+   {
+    "index": 0,
+    "name": "US DLX 112",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Fender Deluxe Reverb 1x12"
+   },
+   {
+    "index": 1,
+    "name": "US TWN 212",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Fender Twin Reverb 2x12"
+   },
+   {
+    "index": 2,
+    "name": "US BASS 410",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Fender Bassman 4x10"
+   },
+   {
+    "index": 3,
+    "name": "SONIC 112",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Fender Super Sonic 1x12"
+   },
+   {
+    "index": 4,
+    "name": "BLUES 112",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Fender Blues Deluxe 1x12"
+   },
+   {
+    "index": 5,
+    "name": "1960 412",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Marshall 1960A 4x12"
+   },
+   {
+    "index": 6,
+    "name": "EAGLE P412",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "ENGL Pro XXL 4x12"
+   },
+   {
+    "index": 7,
+    "name": "EAGLE S412",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "ENGL Vintage XXL 4x12"
+   },
+   {
+    "index": 8,
+    "name": "MARK 112",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Mesa Mark 1x12"
+   },
+   {
+    "index": 9,
+    "name": "REC 412",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Mesa Rectifier 4x12"
+   },
+   {
+    "index": 10,
+    "name": "CITRUS 412",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Orange PPC 4x12"
+   },
+   {
+    "index": 11,
+    "name": "CITRUS 212",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Orange PPC 2x12"
+   },
+   {
+    "index": 12,
+    "name": "SLOW 412",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Soldano 4x12"
+   },
+   {
+    "index": 13,
+    "name": "DR.ZEE 112",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Dr. Z Maz 1x12"
+   },
+   {
+    "index": 14,
+    "name": "DR.ZEE 212",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Dr. Z 2x12"
+   },
+   {
+    "index": 15,
+    "name": "JAZZ 212",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Roland JC-120 2x12"
+   },
+   {
+    "index": 16,
+    "name": "UK 212",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Vox AC30 2x12"
+   },
+   {
+    "index": 17,
+    "name": "HWT 412",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Hiwatt 4x12"
+   },
+   {
+    "index": 18,
+    "name": "PV 5050 412",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Peavey 5150 4x12"
+   },
+   {
+    "index": 19,
+    "name": "REGAL TONE 110",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Tone King Falcon 1x10"
+   },
+   {
+    "index": 20,
+    "name": "TWO STONES 212",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Two Rock 2x12"
+   },
+   {
+    "index": 21,
+    "name": "CARDEFF 112",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Two Rock 1x12"
+   },
+   {
+    "index": 22,
+    "name": "EV 5050 412",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "EVH 5150 4x12"
+   },
+   {
+    "index": 23,
+    "name": "HT 412",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Blackstar 4x12"
+   },
+   {
+    "index": 24,
+    "name": "GAS STATION 412",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Diezel 4x12"
+   },
+   {
+    "index": 25,
+    "name": "ACOUSTIC112",
+    "params": [
+     {
+      "name": "TUBE",
+      "pos": 0,
+      "options": [
+       "OFF",
+       "EL34",
+       "EL84",
+       "6L6",
+       "6V6"
+      ]
+     },
+     {
+      "name": "MIC",
+      "pos": 1,
+      "options": [
+       "SM57",
+       "U47",
+       "U87",
+       "NT1",
+       "MD421",
+       "MD441",
+       "MXL2001",
+       "MXL2003",
+       "C3000",
+       "C4000B"
+      ]
+     },
+     {
+      "name": "CENTER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DISTANCE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "acoustic 1x12"
+   }
+  ]
+ },
+ {
+  "name": "NS GATE",
+  "models": [
+   {
+    "index": 0,
+    "name": "NOISE KILLER",
+    "params": [
+     {
+      "name": "THRES",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "name": "INTEL REDUCER",
+    "params": [
+     {
+      "name": "SENS",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "name": "NOISE GATE",
+    "params": [
+     {
+      "name": "ATTACK",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "RELEASE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "THRES",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "EQ",
+  "models": [
+   {
+    "index": 0,
+    "name": "MOOER G",
+    "params": [
+     {
+      "name": "100Hz",
+      "pos": 0,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     },
+     {
+      "name": "250Hz",
+      "pos": 1,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     },
+     {
+      "name": "630Hz",
+      "pos": 2,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     },
+     {
+      "name": "1.6KHz",
+      "pos": 3,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     },
+     {
+      "name": "4KHz",
+      "pos": 4,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "name": "MOOER HM",
+    "params": [
+     {
+      "name": "80Hz",
+      "pos": 0,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     },
+     {
+      "name": "240Hz",
+      "pos": 1,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     },
+     {
+      "name": "750Hz",
+      "pos": 2,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     },
+     {
+      "name": "2.2KHz",
+      "pos": 3,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     },
+     {
+      "name": "6.6KHz",
+      "pos": 4,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "name": "MOOER G-6",
+    "params": [
+     {
+      "name": "100Hz",
+      "pos": 0,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     },
+     {
+      "name": "200Hz",
+      "pos": 1,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     },
+     {
+      "name": "400Hz",
+      "pos": 2,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     },
+     {
+      "name": "800Hz",
+      "pos": 3,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     },
+     {
+      "name": "1.6KHz",
+      "pos": 4,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     },
+     {
+      "name": "3.2KHz",
+      "pos": 5,
+      "min": -16,
+      "max": 16,
+      "step": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "MOD",
+  "models": [
+   {
+    "index": 0,
+    "name": "PHASER",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DEPTH",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Phase 90 style"
+   },
+   {
+    "index": 1,
+    "name": "STEP PHASER",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DEPTH",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "name": "FAT PHASER",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DEPTH",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "low frequency phaser"
+   },
+   {
+    "index": 3,
+    "name": "FLANGER",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "F.BACK",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Electric Mistress style"
+   },
+   {
+    "index": 4,
+    "name": "JET-FLANGER",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "F.BACK",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "name": "TREMOLO",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "name": "STUTTER",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "square wave tremolo"
+   },
+   {
+    "index": 7,
+    "name": "VIBRATO",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DEPTH",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "name": "PITCH SHIFT",
+    "params": [
+     {
+      "name": "PITCH",
+      "pos": 5,
+      "min": -12,
+      "max": 12,
+      "step": 0.1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "name": "DETUNE",
+    "params": [
+     {
+      "name": "PITCH",
+      "pos": 4,
+      "min": -20,
+      "max": 20,
+      "step": 0.1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 10,
+    "name": "ROTARY",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "Leslie rotary speaker"
+   },
+   {
+    "index": 11,
+    "name": "ANA-CHORUS",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DEPTH",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 12,
+    "name": "TRI-CHORUS",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DEPTH",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 13,
+    "name": "RING MOD",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 14,
+    "name": "Q-FILTER",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "Q",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "auto-wah"
+   },
+   {
+    "index": 15,
+    "name": "HIGH PASS",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "RANGE",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 16,
+    "name": "LOW PASS",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "RANGE",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 17,
+    "name": "SLOW GEAR",
+    "params": [
+     {
+      "name": "RISE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ],
+    "based_on": "auto volume swell"
+   },
+   {
+    "index": 18,
+    "name": "LOFI",
+    "params": [
+     {
+      "name": "SAMPLE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "BIT",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 19,
+    "name": "DUAL PHASER",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DEPTH",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 20,
+    "name": "MODERN PHASER",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DEPTH",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 21,
+    "name": "FLANGER PRO",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "FEEDBACK",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DELAY",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 22,
+    "name": "MODERN ROTARY",
+    "params": [
+     {
+      "name": "RATE",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "MIX",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 23,
+    "name": "OPTICAL TRMOLO",
+    "params": [
+     {
+      "name": "SPEED",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "INTENSITY",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 24,
+    "name": "OCTAVE",
+    "params": [
+     {
+      "name": "SUB",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "SUB TONE",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "UPPER",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "UPPER TONE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DRY",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DELAY",
+  "models": [
+   {
+    "index": 0,
+    "name": "DIGITAL",
+    "params": [
+     {
+      "name": "LEVEL",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "F.BACK",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TIME",
+      "pos": 2,
+      "min": 40,
+      "max": 2500,
+      "step": 1
+     },
+     {
+      "name": "SUB-D",
+      "pos": 3,
+      "options": [
+       "OFF",
+       "1/4",
+       "1/4T",
+       "1/4D",
+       "1/8",
+       "1/8T",
+       "1/8D",
+       "1/16",
+       "1/16T",
+       "1/16D"
+      ]
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "name": "ANALOG",
+    "params": [
+     {
+      "name": "LEVEL",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "F.BACK",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TIME",
+      "pos": 2,
+      "min": 40,
+      "max": 2500,
+      "step": 1
+     },
+     {
+      "name": "SUB-D",
+      "pos": 3,
+      "options": [
+       "OFF",
+       "1/4",
+       "1/4T",
+       "1/4D",
+       "1/8",
+       "1/8T",
+       "1/8D",
+       "1/16",
+       "1/16T",
+       "1/16D"
+      ]
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "name": "REAL",
+    "params": [
+     {
+      "name": "LEVEL",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "F.BACK",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TIME",
+      "pos": 2,
+      "min": 40,
+      "max": 2500,
+      "step": 1
+     },
+     {
+      "name": "SUB-D",
+      "pos": 3,
+      "options": [
+       "OFF",
+       "1/4",
+       "1/4T",
+       "1/4D",
+       "1/8",
+       "1/8T",
+       "1/8D",
+       "1/16",
+       "1/16T",
+       "1/16D"
+      ]
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "name": "TAPE",
+    "params": [
+     {
+      "name": "LEVEL",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "F.BACK",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TIME",
+      "pos": 2,
+      "min": 40,
+      "max": 2500,
+      "step": 1
+     },
+     {
+      "name": "SUB-D",
+      "pos": 3,
+      "options": [
+       "OFF",
+       "1/4",
+       "1/4T",
+       "1/4D",
+       "1/8",
+       "1/8T",
+       "1/8D",
+       "1/16",
+       "1/16T",
+       "1/16D"
+      ]
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "name": "MOD",
+    "params": [
+     {
+      "name": "LEVEL",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "F.BACK",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TIME",
+      "pos": 2,
+      "min": 40,
+      "max": 2500,
+      "step": 1
+     },
+     {
+      "name": "SUB-D",
+      "pos": 3,
+      "options": [
+       "OFF",
+       "1/4",
+       "1/4T",
+       "1/4D",
+       "1/8",
+       "1/8T",
+       "1/8D",
+       "1/16",
+       "1/16T",
+       "1/16D"
+      ]
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "name": "REVERSE",
+    "params": [
+     {
+      "name": "LEVEL",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "F.BACK",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TIME",
+      "pos": 2,
+      "min": 40,
+      "max": 2500,
+      "step": 1
+     },
+     {
+      "name": "SUB-D",
+      "pos": 3,
+      "options": [
+       "OFF",
+       "1/4",
+       "1/4T",
+       "1/4D",
+       "1/8",
+       "1/8T",
+       "1/8D",
+       "1/16",
+       "1/16T",
+       "1/16D"
+      ]
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "name": "PINGPONG",
+    "params": [
+     {
+      "name": "LEVEL",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "F.BACK",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TIME",
+      "pos": 2,
+      "min": 40,
+      "max": 2500,
+      "step": 1
+     },
+     {
+      "name": "SUB-D",
+      "pos": 3,
+      "options": [
+       "OFF",
+       "1/4",
+       "1/4T",
+       "1/4D",
+       "1/8",
+       "1/8T",
+       "1/8D",
+       "1/16",
+       "1/16T",
+       "1/16D"
+      ]
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "name": "DYNAMIC",
+    "params": [
+     {
+      "name": "LEVEL",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "F.BACK",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TIME",
+      "pos": 2,
+      "min": 40,
+      "max": 2500,
+      "step": 1
+     },
+     {
+      "name": "SUB-D",
+      "pos": 3,
+      "options": [
+       "OFF",
+       "1/4",
+       "1/4T",
+       "1/4D",
+       "1/8",
+       "1/8T",
+       "1/8D",
+       "1/16",
+       "1/16T",
+       "1/16D"
+      ]
+     },
+     {
+      "name": "THRES",
+      "pos": 6,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "name": "DUAL DELAY",
+    "params": [
+     {
+      "name": "LEVEL",
+      "pos": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "F.BACK",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TIME A",
+      "pos": 2,
+      "min": 40,
+      "max": 2500,
+      "step": 1
+     },
+     {
+      "name": "SUB A",
+      "pos": 3,
+      "options": [
+       "OFF",
+       "1/4",
+       "1/4T",
+       "1/4D",
+       "1/8",
+       "1/8T",
+       "1/8D",
+       "1/16",
+       "1/16T",
+       "1/16D"
+      ]
+     },
+     {
+      "name": "TIME B",
+      "pos": 4,
+      "min": 40,
+      "max": 2500,
+      "step": 1
+     },
+     {
+      "name": "SUB B",
+      "pos": 5,
+      "options": [
+       "OFF",
+       "1/4",
+       "1/4T",
+       "1/4D",
+       "1/8",
+       "1/8T",
+       "1/8D",
+       "1/16",
+       "1/16T",
+       "1/16D"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "REVERB",
+  "models": [
+   {
+    "index": 0,
+    "name": "ROOM",
+    "params": [
+     {
+      "name": "P.DELAY",
+      "pos": 0,
+      "min": 0,
+      "max": 500,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DECAY",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "name": "HALL",
+    "params": [
+     {
+      "name": "P.DELAY",
+      "pos": 0,
+      "min": 0,
+      "max": 500,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DECAY",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "name": "CHURCH",
+    "params": [
+     {
+      "name": "P.DELAY",
+      "pos": 0,
+      "min": 0,
+      "max": 500,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DECAY",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "name": "PLATE",
+    "params": [
+     {
+      "name": "P.DELAY",
+      "pos": 0,
+      "min": 0,
+      "max": 500,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DECAY",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "name": "SPRING",
+    "params": [
+     {
+      "name": "P.DELAY",
+      "pos": 0,
+      "min": 0,
+      "max": 500,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DECAY",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "name": "MOD",
+    "params": [
+     {
+      "name": "P.DELAY",
+      "pos": 0,
+      "min": 0,
+      "max": 500,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DECAY",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "name": "CAVE",
+    "params": [
+     {
+      "name": "P.DELAY",
+      "pos": 0,
+      "min": 0,
+      "max": 500,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DECAY",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "name": "SHIMMER",
+    "params": [
+     {
+      "name": "P.DELAY",
+      "pos": 0,
+      "min": 0,
+      "max": 500,
+      "step": 1
+     },
+     {
+      "name": "LEVEL",
+      "pos": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "DECAY",
+      "pos": 2,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "TONE",
+      "pos": 3,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     },
+     {
+      "name": "SHIMMER",
+      "pos": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    ]
+   }
+  ]
+ }
+]
