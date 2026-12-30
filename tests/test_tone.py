@@ -86,7 +86,7 @@ class Tests(unittest.TestCase):
         new = self.pedal.presets[6]
         self.assertEqual(tone.preset_name(new), "Motorhead Ace of")
         amp = new[17 + 48:17 + 72]
-        self.assertEqual((amp[0], amp[2], amp[4], amp[14]), (1, 6, 60, 80))
+        self.assertEqual((amp[0], amp[2], amp[4], amp[14]), (1, 6, 60, 100))
         self.assertEqual(new[tone.EXP_AT:], before[6][tone.EXP_AT:])
         self.assertEqual({**self.pedal.presets, 6: before[6]}, before)
         tone.undo(self.pedal.open)
@@ -120,10 +120,22 @@ class Tests(unittest.TestCase):
             self.assertEqual(tone.build(example(GAIN=given), old)[17 + 48 + 4], expected)
 
     def test_negative_ranges_are_offset(self):
-        t = example()
-        t["modules"]["EQ"] = {"on": True, "model": "MOOER G", "params": {"100Hz": -16, "250Hz": 3}}
+        t = example(GAIN=85)  # no loudness boost
+        t["modules"]["EQ"] = {"on": True, "model": "MOOER G", "params": {"100Hz": -16, "250Hz": 3, "630Hz": 13}}
         eq = tone.build(t, self.pedal.presets[1])[17 + 5 * 24:]
-        self.assertEqual((eq[4], eq[6], eq[8]), (0, 19, 16))
+        self.assertEqual((eq[4], eq[6], eq[8]), (0, 19, 29))
+
+    def test_quiet_tones_are_raised_and_hot_ones_are_not(self):
+        old = self.pedal.presets[1]
+        clean = tone.build(example(GAIN=30), old)
+        eq = clean[17 + 5 * 24:]
+        self.assertEqual((clean[17 + 48 + 14], eq[0], eq[4]), (100, 1, 16 + 6))
+        self.assertEqual(clean[17 + 48 + 4], 30)  # not dirtier
+        self.assertEqual(tone.level(clean), clean)
+        t = example()
+        t["modules"]["AMP"]["model"] = "TRI REC DS"
+        hot = tone.build(t, old)
+        self.assertEqual((hot[17 + 48 + 14], hot[17 + 5 * 24]), (90, 0))
 
     def test_every_model_encodes(self):
         for slot in tone.CATALOG:

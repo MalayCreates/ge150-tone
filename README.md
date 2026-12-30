@@ -11,7 +11,8 @@ Song or band: Comfortably Numb solo
 Claude picks the amp, cab, pedals and settings from what is known about the original rig. The result is
 an approximation: expect to fine-tune it for your guitar and pickups.
 
-**Status:** the USB code is tested against a simulated pedal, not yet on real hardware.
+**Status:** works on a real GE150 Pro. Loudness is matched between tones by estimate, not by measurement,
+so some may still need a touch of AMP MST.
 
 ## Setup
 
